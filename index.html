@@ -1,0 +1,342 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bình Đông Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ĐĂNG NHẬP -->
+    <div id="login-screen" class="login-screen">
+        <div class="login-box">
+            <div class="login-logo">Đ</div>
+            <h1>BÌNH ĐÔNG</h1>
+            <h2> PORTAL</h2>
+            <p class="login-description">
+                Hệ thống quản lý và lưu trữ tài liệu nội bộ
+            </p>
+
+            <form id="login-form">
+                <label>Tên đăng nhập</label>
+                <input type="text" id="login-username"
+                    placeholder="Nhập tên đăng nhập" required>
+
+                <label>Mật khẩu</label>
+                <input type="password" id="login-password"
+                    placeholder="Nhập mật khẩu" required>
+
+                <button type="submit" class="btn-primary login-button">
+                    ĐĂNG NHẬP
+                </button>
+
+                <p id="login-error" class="error-message"></p>
+            </form>
+
+            <div class="login-footer">
+                ĐOÀN TNCS HỒ CHÍ MINH<br>
+                PHƯỜNG BÌNH ĐÔNG
+            </div>
+        </div>
+    </div>
+
+    <!-- HỆ THỐNG CHÍNH -->
+    <div id="app-screen" class="app-screen">
+
+        <!-- MENU BÊN TRÁI -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">Đ</div>
+                <div>
+                    <h2>BÌNH ĐÔNG</h2>
+                    <p> PORTAL</p>
+                </div>
+            </div>
+
+            <div class="menu-title">MENU CHÍNH</div>
+
+            <nav>
+                <a href="#" class="menu-item active"
+                    data-page="dashboard">🏠 Tổng quan</a>
+
+                <a href="#" class="menu-item"
+                    data-page="documents">📁 Kho tài liệu</a>
+
+                <a href="#" class="menu-item"
+                    data-page="upload" data-role="admin,staff">
+                    ⬆ Tải lên tài liệu
+                </a>
+
+                <a href="#" class="menu-item"
+                    data-page="categories">📚 Danh mục tài liệu</a>
+
+                <a href="#" class="menu-item"
+                    data-page="users" data-role="admin">
+                    👥 Quản lý tài khoản
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                ĐOÀN TNCS HỒ CHÍ MINH
+                <small>Phường Bình Đông</small>
+            </div>
+        </aside>
+
+        <!-- NỘI DUNG CHÍNH -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h3 id="page-title">Tổng quan</h3>
+                    <p>Hệ thống quản lý tài liệu nội bộ</p>
+                </div>
+
+                <div class="user-info">
+                    <div class="avatar" id="user-avatar">A</div>
+                    <div class="user-details">
+                        <strong id="user-name">Quản trị viên</strong>
+                        <small id="user-role">Administrator</small>
+                    </div>
+                    <button id="logout-button" class="btn-logout">
+                        Đăng xuất
+                    </button>
+                </div>
+            </header>
+
+            <!-- TỔNG QUAN -->
+            <section id="dashboard" class="page active">
+                <div class="welcome">
+                    <div>
+                        <h1>Chào mừng đến với</h1>
+                        <h2>Bình Đông Portal</h2>
+                        <p>
+                            Không gian quản lý và lưu trữ tài liệu công tác Đoàn.
+                        </p>
+                    </div>
+                    <div class="welcome-icon">✦</div>
+                </div>
+
+                <h3 class="section-heading">Tổng quan hệ thống</h3>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon blue">📁</div>
+                        <p>Tài liệu có thể truy cập</p>
+                        <h2 id="total-documents">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon blue">📚</div>
+                        <p>Danh mục tài liệu</p>
+                        <h2>6</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon green">👥</div>
+                        <p>Tài khoản hệ thống</p>
+                        <h2 id="total-users">0</h2>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <h3>Tài liệu mới cập nhật</h3>
+                    <div id="recent-documents">
+                        <p class="empty">Chưa có tài liệu nào được đăng tải.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- KHO TÀI LIỆU -->
+            <section id="documents" class="page">
+                <div class="page-heading">
+                    <h2>Kho tài liệu</h2>
+                    <p>Quản lý và tra cứu văn bản, tài liệu.</p>
+                </div>
+
+                <div class="content-card">
+                    <input type="text" id="search-document"
+                        placeholder="Tìm kiếm tài liệu...">
+
+                    <div class="filter-area">
+                        <select id="filter-category">
+                            <option value="">Tất cả danh mục</option>
+                            <option value="Kế hoạch">Kế hoạch</option>
+                            <option value="Báo cáo">Báo cáo</option>
+                            <option value="Công văn">Công văn</option>
+                            <option value="Thông báo">Thông báo</option>
+                            <option value="Biểu mẫu">Biểu mẫu</option>
+                            <option value="Tài liệu khác">Tài liệu khác</option>
+                        </select>
+
+                        <select id="filter-year">
+                            <option value="">Tất cả năm</option>
+                        </select>
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>STT</th>
+                                    <th>Tên tài liệu</th>
+                                    <th>Danh mục</th>
+                                    <th>Đơn vị ban hành</th>
+                                    <th>Ngày đăng</th>
+                                    <th>Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody id="document-list"></tbody>
+                        </table>
+                    </div>
+
+                    <p id="document-count" class="table-note"></p>
+                </div>
+            </section>
+
+            <!-- TẢI LÊN TÀI LIỆU -->
+            <section id="upload" class="page">
+                <div class="page-heading">
+                    <h2>Tải lên tài liệu</h2>
+                    <p>Đăng tải văn bản mới vào hệ thống.</p>
+                </div>
+
+                <div class="content-card upload-card">
+                    <form id="upload-form">
+                        <label>Tên tài liệu *</label>
+                        <input type="text" id="document-name"
+                            placeholder="Nhập tên văn bản..." required>
+
+                        <label>Danh mục tài liệu *</label>
+                        <select id="document-category" required>
+                            <option value="">-- Chọn danh mục --</option>
+                            <option value="Kế hoạch">Kế hoạch</option>
+                            <option value="Báo cáo">Báo cáo</option>
+                            <option value="Công văn">Công văn</option>
+                            <option value="Thông báo">Thông báo</option>
+                            <option value="Biểu mẫu">Biểu mẫu</option>
+                            <option value="Tài liệu khác">Tài liệu khác</option>
+                        </select>
+
+                        <label>Đơn vị ban hành *</label>
+                        <input type="text" id="document-unit"
+                            placeholder="Ví dụ: BCH Đoàn phường Bình Đông"
+                            required>
+
+                        <label>Phân phối tài liệu *</label>
+                        <select id="distribution-type" required>
+                            <option value="all">Tất cả đơn vị</option>
+                            <option value="unit">Một đơn vị cụ thể</option>
+                        </select>
+
+                        <div id="target-unit-wrap" class="hidden">
+                            <label>Tên đơn vị nhận tài liệu *</label>
+                            <input type="text" id="document-target-unit"
+                                placeholder="Nhập đúng tên đơn vị nhận tài liệu">
+                        </div>
+
+                        <label>Chọn tệp tài liệu *</label>
+                        <input type="file" id="document-file"
+                            accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx"
+                            required>
+
+                        <p class="form-note">
+                            Định dạng hỗ trợ: PDF, Word, Excel, PowerPoint.
+                            Dung lượng tối đa 2 MB mỗi tệp trong bản thử nghiệm.
+                        </p>
+
+                        <button type="submit" class="btn-primary">
+                            + Lưu và phân phối tài liệu
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- DANH MỤC -->
+            <section id="categories" class="page">
+                <div class="page-heading">
+                    <h2>Danh mục tài liệu</h2>
+                    <p>Phân loại văn bản theo nội dung công tác.</p>
+                </div>
+
+                <div class="category-grid">
+                    <div class="category-card">📋<h3>Kế hoạch</h3></div>
+                    <div class="category-card">📊<h3>Báo cáo</h3></div>
+                    <div class="category-card">📄<h3>Công văn</h3></div>
+                    <div class="category-card">📢<h3>Thông báo</h3></div>
+                    <div class="category-card">📝<h3>Biểu mẫu</h3></div>
+                    <div class="category-card">📚<h3>Tài liệu khác</h3></div>
+                </div>
+            </section>
+
+            <!-- QUẢN LÝ TÀI KHOẢN -->
+            <section id="users" class="page">
+                <div class="page-heading">
+                    <h2>Quản lý tài khoản</h2>
+                    <p>Tạo và quản lý tài khoản người dùng.</p>
+                </div>
+
+                <div class="content-card upload-card">
+                    <h3>Tạo tài khoản mới</h3>
+
+                    <form id="user-form">
+                        <label>Họ và tên *</label>
+                        <input type="text" id="new-fullname"
+                            placeholder="Nhập họ và tên" required>
+
+                        <label>Tên đăng nhập *</label>
+                        <input type="text" id="new-username"
+                            placeholder="Nhập tên đăng nhập" required>
+
+                        <label>Mật khẩu *</label>
+                        <input type="password" id="new-password"
+                            placeholder="Tối thiểu 6 ký tự"
+                            minlength="6" required>
+
+                        <label>Vai trò *</label>
+                        <select id="new-role" required>
+                            <option value="">-- Chọn vai trò --</option>
+                            <option value="staff">Cán bộ Đoàn phường</option>
+                            <option value="unit">Tài khoản Chi đoàn</option>
+                        </select>
+
+                        <label>Đơn vị công tác *</label>
+                        <input type="text" id="new-unit"
+                            placeholder="Nhập tên đơn vị công tác..."
+                            required>
+
+                        <button type="submit" class="btn-primary">
+                            + Tạo tài khoản
+                        </button>
+                    </form>
+                </div>
+
+                <div class="content-card user-table-card">
+                    <h3>Danh sách tài khoản</h3>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>STT</th>
+                                    <th>Họ tên</th>
+                                    <th>Tên đăng nhập</th>
+                                    <th>Vai trò</th>
+                                    <th>Đơn vị công tác</th>
+                                    <th>Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody id="user-list"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <footer>© 2026 Đoàn phường Bình Đông</footer>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

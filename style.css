@@ -1,0 +1,772 @@
+
+/* =========================
+   CÀI ĐẶT CHUNG
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f3f6fb;
+    color: #26364a;
+}
+
+button,
+input,
+select {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* =========================
+   MÀN HÌNH ĐĂNG NHẬP
+========================= */
+
+.login-screen {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #0d3970, #2875c7);
+}
+
+.login-box {
+    width: 100%;
+    max-width: 420px;
+    padding: 40px;
+    background: white;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
+}
+
+.login-logo {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background: #1764ad;
+    color: white;
+    font-size: 35px;
+    font-weight: bold;
+}
+
+.login-box h1 {
+    color: #174d86;
+    font-size: 27px;
+    letter-spacing: 2px;
+}
+
+.login-box h2 {
+    margin-top: 5px;
+    color: #3985ce;
+    font-size: 17px;
+    letter-spacing: 3px;
+}
+
+.login-description {
+    margin: 18px 0 25px;
+    color: #718096;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.login-box form {
+    text-align: left;
+}
+
+.login-box label,
+.upload-card label {
+    display: block;
+    margin: 15px 0 7px;
+    color: #34465c;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.login-box input,
+.upload-card input,
+.upload-card select,
+.content-card input,
+.content-card select {
+    width: 100%;
+    min-height: 42px;
+    padding: 10px 12px;
+    border: 1px solid #d5deea;
+    border-radius: 7px;
+    background: white;
+    color: #26364a;
+    outline: none;
+}
+
+input:focus,
+select:focus {
+    border-color: #3183d1;
+    box-shadow: 0 0 0 3px rgba(49, 131, 209, 0.1);
+}
+
+.login-button {
+    width: 100%;
+    margin-top: 22px;
+}
+
+.login-footer {
+    margin-top: 28px;
+    color: #6c7e93;
+    font-size: 12px;
+    line-height: 1.8;
+    letter-spacing: 1px;
+}
+
+.error-message {
+    margin-top: 12px;
+    color: #d83b3b;
+    font-size: 13px;
+}
+
+/* =========================
+   NÚT BẤM
+========================= */
+
+.btn-primary {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 7px;
+    background: #1769b1;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.btn-primary:hover {
+    background: #10538f;
+}
+
+.btn-logout {
+    padding: 9px 13px;
+    border: 1px solid #d7e1ed;
+    border-radius: 6px;
+    background: white;
+    color: #31516f;
+    font-size: 13px;
+}
+
+.btn-logout:hover {
+    background: #edf4fb;
+}
+
+.btn-small {
+    display: inline-block;
+    margin: 2px;
+    padding: 7px 10px;
+    border: none;
+    border-radius: 5px;
+    background: #1769b1;
+    color: white;
+    font-size: 12px;
+}
+
+.btn-delete {
+    background: #d94b4b;
+}
+
+.btn-small:hover {
+    opacity: 0.85;
+}
+
+/* =========================
+   BỐ CỤC HỆ THỐNG
+========================= */
+
+.app-screen {
+    display: none;
+    min-height: 100vh;
+}
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    width: 250px;
+    height: 100vh;
+    padding: 25px 17px;
+    display: flex;
+    flex-direction: column;
+    background: #123f70;
+    color: white;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 8px 28px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.logo-icon {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #14518d;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo h2 {
+    font-size: 17px;
+    letter-spacing: 1px;
+}
+
+.logo p {
+    margin-top: 4px;
+    color: #c5d9ed;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.menu-title {
+    margin: 28px 10px 13px;
+    color: #9dbbd8;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.menu-item {
+    padding: 13px 12px;
+    border-radius: 7px;
+    color: #e4eff9;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.menu-item:hover,
+.menu-item.active {
+    background: #286da9;
+    color: white;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding: 18px 8px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    color: #d5e4f2;
+    font-size: 11px;
+    line-height: 1.8;
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+.sidebar-footer small {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0;
+}
+
+.main-content {
+    min-height: 100vh;
+    margin-left: 250px;
+    padding: 25px 30px;
+}
+
+/* =========================
+   THANH ĐẦU TRANG
+========================= */
+
+.topbar {
+    min-height: 65px;
+    margin-bottom: 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.topbar h3 {
+    color: #1a4775;
+    font-size: 21px;
+}
+
+.topbar p {
+    margin-top: 5px;
+    color: #8291a4;
+    font-size: 13px;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background: #dcecff;
+    color: #155b9c;
+    font-weight: bold;
+}
+
+.user-details {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.user-details strong {
+    color: #304761;
+    font-size: 13px;
+}
+
+.user-details small {
+    color: #8795a6;
+    font-size: 11px;
+}
+
+/* =========================
+   CÁC TRANG
+========================= */
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.page-heading {
+    margin-bottom: 22px;
+}
+
+.page-heading h2 {
+    color: #174d82;
+    font-size: 23px;
+}
+
+.page-heading p {
+    margin-top: 7px;
+    color: #8291a4;
+    font-size: 14px;
+}
+
+.section-heading {
+    margin: 28px 0 17px;
+    color: #23496f;
+    font-size: 18px;
+}
+
+/* =========================
+   KHU VỰC CHÀO MỪNG
+========================= */
+
+.welcome {
+    min-height: 175px;
+    padding: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    border-radius: 12px;
+    background: linear-gradient(120deg, #16558f, #3788cb);
+    color: white;
+}
+
+.welcome h1 {
+    font-size: 19px;
+    font-weight: normal;
+}
+
+.welcome h2 {
+    margin-top: 8px;
+    font-size: 27px;
+}
+
+.welcome p {
+    margin-top: 12px;
+    color: #e0efff;
+    font-size: 14px;
+}
+
+.welcome-icon {
+    font-size: 65px;
+    color: #d8eaff;
+}
+
+/* =========================
+   THẺ THỐNG KÊ
+========================= */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 17px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    min-height: 135px;
+    padding: 20px;
+    border: 1px solid #e5ebf2;
+    border-radius: 10px;
+    background: white;
+    box-shadow: 0 3px 12px rgba(30, 70, 110, 0.04);
+}
+
+.stat-icon {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    font-size: 18px;
+}
+
+.stat-icon.blue {
+    background: #e4f1ff;
+}
+
+.stat-icon.green {
+    background: #e3f7ed;
+}
+
+.stat-card p {
+    margin-top: 12px;
+    color: #78899c;
+    font-size: 13px;
+}
+
+.stat-card h2 {
+    margin-top: 5px;
+    color: #1b5188;
+    font-size: 25px;
+}
+
+/* =========================
+   KHUNG NỘI DUNG
+========================= */
+
+.content-card {
+    margin-bottom: 22px;
+    padding: 23px;
+    border: 1px solid #e5ebf2;
+    border-radius: 10px;
+    background: white;
+    box-shadow: 0 3px 12px rgba(30, 70, 110, 0.035);
+}
+
+.content-card h3 {
+    margin-bottom: 17px;
+    color: #244b72;
+    font-size: 17px;
+}
+
+.upload-card {
+    width: 100%;
+    max-width: none;
+}
+
+.upload-card form {
+    display: flex;
+    flex-direction: column;
+}
+
+.upload-card .btn-primary {
+    align-self: flex-start;
+    margin-top: 22px;
+}
+
+.form-note {
+    margin-top: 10px;
+    color: #8493a4;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* =========================
+   BỘ LỌC
+========================= */
+
+.filter-area {
+    margin: 15px 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+#search-document {
+    margin-bottom: 5px;
+}
+
+/* =========================
+   BẢNG DỮ LIỆU
+========================= */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+thead {
+    background: #edf4fb;
+}
+
+th {
+    padding: 13px 11px;
+    color: #31577d;
+    text-align: left;
+    white-space: nowrap;
+}
+
+td {
+    padding: 12px 11px;
+    border-bottom: 1px solid #edf0f4;
+    color: #53667b;
+    vertical-align: middle;
+}
+
+tbody tr:hover {
+    background: #f8fbff;
+}
+
+.table-note {
+    margin-top: 13px;
+    color: #8392a4;
+    font-size: 12px;
+}
+
+.empty {
+    padding: 18px 0;
+    color: #98a5b4;
+    font-size: 14px;
+    text-align: center;
+}
+
+/* =========================
+   TÀI LIỆU MỚI
+========================= */
+
+.recent-item {
+    padding: 13px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.recent-item:last-child {
+    border-bottom: none;
+}
+
+.recent-item strong {
+    color: #315779;
+    font-size: 14px;
+}
+
+.recent-item small {
+    display: block;
+    margin-top: 5px;
+    color: #8796a7;
+    font-size: 12px;
+}
+
+/* =========================
+   DANH MỤC TÀI LIỆU
+========================= */
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 17px;
+}
+
+.category-card {
+    min-height: 125px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid #e3ebf4;
+    border-radius: 10px;
+    background: white;
+    color: #3479b7;
+    font-size: 27px;
+    transition: 0.2s;
+}
+
+.category-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(35, 87, 135, 0.1);
+}
+
+.category-card h3 {
+    color: #355a7c;
+    font-size: 15px;
+}
+
+/* =========================
+   CHÂN TRANG
+========================= */
+
+footer {
+    padding: 22px 0 10px;
+    color: #98a4b2;
+    font-size: 12px;
+    text-align: center;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 1000px) {
+    .sidebar {
+        width: 210px;
+    }
+
+    .main-content {
+        margin-left: 210px;
+        padding: 22px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+
+    .sidebar-footer {
+        display: none;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 18px;
+    }
+
+    .app-screen {
+        flex-direction: column;
+    }
+
+    .sidebar nav {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .user-info {
+        flex-wrap: wrap;
+    }
+
+    .stats-grid,
+    .category-grid,
+    .filter-area {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome {
+        padding: 22px;
+    }
+
+    .welcome h2 {
+        font-size: 22px;
+    }
+
+    .welcome-icon {
+        font-size: 40px;
+    }
+
+    .login-box {
+        padding: 28px 22px;
+    }
+}
+
+/* SỬA LỖI KHUNG NỘI DUNG BỊ HẸP */
+
+.app-screen {
+    width: 100%;
+}
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    width: calc(100% - 250px);
+}
+
+.main-content .content-card {
+    width: 100%;
+    max-width: none !important;
+}
+
+.main-content .upload-card {
+    width: 100% !important;
+    max-width: none !important;
+    box-sizing: border-box;
+}
+
+.main-content .upload-card form {
+    width: 100%;
+}
+
+@media (max-width: 700px) {
+    .main-content {
+        width: 100%;
+    }
+}
