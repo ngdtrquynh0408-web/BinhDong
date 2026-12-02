@@ -11,8 +11,7 @@
 
 body {
     font-family: Arial, Helvetica, sans-serif;
-    background: #f3f6fb;
-    color: #26364a;
+    font-weight: 400;
 }
 
 button,
@@ -770,3 +769,85 @@ footer {
         width: 100%;
     }
 }
+
+/* =========================
+   ĐIỀU CHỈNH ĐỘ ĐẬM CHỮ MENU VÀ NỘI DUNG
+========================= */
+.menu-item {
+    font-weight: bold;
+    letter-spacing: normal;
+}
+.menu-title {
+    font-weight: 800;
+}
+.menu-item.active {
+    font-weight: bold;
+}
+.page-heading h2,
+.section-heading,
+.content-card h3,
+.topbar h3 {
+    font-weight: 600
+}
+label,
+th,
+.category-card h3 {
+    font-weight: 700;
+}
+td {
+    font-weight: 500;
+}
+.status-badge {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+.status-pending { background: #fff3d6; color: #946200; }
+.status-approved { background: #e2f6e9; color: #207344; }
+.status-rejected { background: #fde8e8; color: #a52c2c; }
+.review-controls { min-width: 190px; display: flex; flex-direction: column; gap: 6px; }
+.review-controls select, .review-controls input { width: 100%; min-height: 34px; padding: 6px 8px; border: 1px solid #d5deea; border-radius: 5px; }
+.review-actions { min-width: 145px; }
+.review-actions .btn-small { margin: 3px 2px; }
+/* Đồng bộ font chữ toàn hệ thống */
+h1, h2, h3, h4,
+p, span, label,
+button, input, select, textarea,
+.menu-item, table {
+    font-family: Calibri, Helvetica, sans-serif;
+}
+
+/* Chỉ làm đậm chữ menu */
+.menu-item {
+    font-weight: 600;
+}
+
+/* Tiêu đề giữ độ đậm vừa phải */
+h1, h2, h3 {
+    font-weight: 600
+}
+
+.login-logo {
+    width: 125px;
+    height: 80px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+  
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.15);
+}
+
+.login-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
