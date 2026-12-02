@@ -220,17 +220,25 @@ select:focus {
     border-bottom: 1px solid rgba(255, 255, 255, 0.16);
 }
 
-.logo-icon {
-    width: 43px;
-    height: 43px;
+.login-logo {
+    width: 125px;
+    height: 80px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 10px;
     background: #ffffff;
-    color: #14518d;
-    font-size: 25px;
-    font-weight: bold;
+  
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.15);
+}
+
+.login-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
 }
 
 .logo h2 {
@@ -830,24 +838,675 @@ h1, h2, h3 {
     font-weight: 600
 }
 
-.login-logo {
-    width: 125px;
-    height: 80px;
-    margin: 0 auto 18px;
-    border-radius: 50%;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #ffffff;
-  
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.15);
+
+/* =========================
+   HIỆU ỨNG MENU CHUYỂN ĐỔI SỐ
+========================= */
+
+.sidebar {
+    background: linear-gradient(180deg, #0b2f55, #123f70, #082b4d);
 }
 
-.login-logo img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 50%;
+/* Menu mặc định */
+.menu-item {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
 }
+
+/* Hiệu ứng khi rê chuột */
+.menu-item:hover {
+    background: linear-gradient(90deg, #1769b1, #258bd0);
+    color: #ffffff;
+    transform: translateX(6px);
+    border-color: rgba(100, 210, 255, 0.35);
+    box-shadow: 0 4px 15px rgba(0, 170, 255, 0.2);
+}
+
+/* Vạch sáng bên trái */
+.menu-item::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 3px;
+    height: 0;
+    background: #54e5ff;
+    border-radius: 5px;
+    transform: translateY(-50%);
+    transition: height 0.3s ease;
+}
+
+/* Vạch sáng khi rê chuột */
+.menu-item:hover::before {
+    height: 65%;
+}
+
+/* Menu đang được chọn */
+.menu-item.active {
+    background: linear-gradient(90deg, #1769b1, #258bd0);
+    color: #ffffff;
+    border-color: rgba(100, 210, 255, 0.3);
+    box-shadow: 0 3px 14px rgba(0, 170, 255, 0.18);
+}
+
+/* Vạch sáng ở menu đang chọn */
+.menu-item.active::before {
+    height: 75%;
+    background: #54e5ff;
+    box-shadow: 0 0 10px #54e5ff;
+}
+
+/* Hiệu ứng chữ */
+.menu-item:hover,
+.menu-item.active {
+    letter-spacing: 0.3px;
+}
+
+/* Hiệu ứng chuyển trang */
+.page {
+    animation: digitalFade 0.35s ease;
+}
+
+@keyframes digitalFade {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Hiệu ứng thanh phân cách */
+.sidebar .logo {
+    border-bottom: 1px solid rgba(84, 229, 255, 0.25);
+}
+
+/* Hiệu ứng khi rê chuột vào tiêu đề menu */
+.menu-title {
+    color: #75cfff;
+    text-shadow: 0 0 8px rgba(84, 229, 255, 0.2);
+}
+
+
+
+/* =====================================
+   BÌNH ĐÔNG YOUTH PORTAL
+   DIGITAL TRANSFORMATION UI
+===================================== */
+
+/* Nền tổng thể */
+body {
+    background: #f2f6fc;
+}
+
+/* Hiệu ứng xuất hiện nội dung */
+.page.active {
+    animation: pageAppear 0.4s ease;
+}
+
+@keyframes pageAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Thẻ nội dung */
+.content-card,
+.stat-card,
+.category-card {
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease,
+                border-color 0.3s ease;
+}
+
+/* Hover thẻ */
+.content-card:hover,
+.stat-card:hover,
+.category-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 28px rgba(30, 90, 150, 0.12);
+    border-color: #b7d9f7;
+}
+
+/* Thẻ thống kê */
+.stat-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card::after {
+    content: "";
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    right: -35px;
+    top: -35px;
+    border-radius: 50%;
+    background: rgba(47, 139, 210, 0.07);
+    transition: transform 0.4s ease;
+}
+
+.stat-card:hover::after {
+    transform: scale(1.8);
+}
+
+/* Khu vực chào mừng */
+.welcome {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(
+        120deg,
+        #103e70,
+        #1769ad,
+        #3195d5
+    );
+    background-size: 200% 200%;
+    animation: gradientMove 8s ease infinite;
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Ánh sáng trang trí */
+.welcome::after {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    right: -70px;
+    bottom: -130px;
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 25px rgba(255,255,255,0.04),
+        0 0 0 50px rgba(255,255,255,0.03);
+    pointer-events: none;
+}
+
+/* Nút bấm */
+.btn-primary,
+.btn-small,
+.btn-logout {
+    transition: all 0.25s ease;
+}
+
+.btn-primary:hover,
+.btn-small:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(23, 105, 177, 0.25);
+}
+
+.btn-primary:active,
+.btn-small:active {
+    transform: scale(0.97);
+}
+
+/* Ô nhập liệu */
+input,
+select,
+textarea {
+    transition: border-color 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #258bd0;
+    box-shadow: 0 0 0 4px rgba(37, 139, 208, 0.12);
+}
+
+/* Bảng tài liệu */
+tbody tr {
+    transition: background 0.2s ease;
+}
+
+tbody tr:hover {
+    background: #eaf5ff;
+}
+
+/* Danh mục */
+.category-card:hover {
+    color: #1477bd;
+}
+
+.category-card:hover h3 {
+    color: #1477bd;
+}
+
+/* Avatar */
+.avatar {
+    transition: all 0.3s ease;
+}
+
+.avatar:hover {
+    transform: rotate(8deg) scale(1.1);
+    box-shadow: 0 0 12px rgba(37, 139, 208, 0.25);
+}
+
+/* Thanh tiêu đề */
+.topbar {
+    animation: slideDown 0.4s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Chuyển động nhẹ cho icon */
+.welcome-icon {
+    transition: transform 0.4s ease;
+}
+
+.welcome-icon:hover {
+    transform: translateY(-5px) rotate(5deg);
+}
+
+/* Tôn trọng cài đặt giảm chuyển động */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+/* ==========================================
+   BÌNH ĐÔNG YOUTH PORTAL
+   DIGITAL GOVERNMENT - MODERATE EFFECTS
+========================================== */
+
+:root {
+    --digital-blue: #1769b1;
+    --digital-dark: #103b68;
+    --digital-cyan: #50c8ed;
+    --digital-bg: #f3f7fc;
+    --digital-border: #e2eaf3;
+    --digital-shadow: 0 5px 20px rgba(24, 75, 125, 0.07);
+}
+
+/* 1. NỀN VÀ CHỮ TOÀN HỆ THỐNG */
+
+body {
+    background: var(--digital-bg);
+    color: #263b52;
+}
+
+/* 2. THANH MENU */
+
+.sidebar {
+    background: linear-gradient(
+        180deg,
+        #0c3158 0%,
+        #124879 55%,
+        #0b3156 100%
+    );
+    box-shadow: 4px 0 18px rgba(10, 45, 80, 0.12);
+}
+
+.logo {
+    border-bottom: 1px solid rgba(100, 210, 255, 0.25);
+}
+
+.logo-icon {
+    border-radius: 12px;
+    background: linear-gradient(135deg, #ffffff, #dcefff);
+    box-shadow: 0 3px 12px rgba(70, 190, 255, 0.15);
+}
+
+.menu-title {
+    color: #75cfff;
+}
+
+.menu-item {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid transparent;
+    transition: all 0.25s ease;
+}
+
+.menu-item:hover {
+    background: linear-gradient(90deg, #1769b1, #258bd0);
+    border-color: rgba(100, 210, 255, 0.25);
+    transform: translateX(4px);
+    box-shadow: 0 4px 12px rgba(0, 150, 220, 0.15);
+}
+
+.menu-item.active {
+    background: linear-gradient(90deg, #1769b1, #258bd0);
+    border-color: rgba(100, 210, 255, 0.3);
+    box-shadow: 0 3px 12px rgba(0, 150, 220, 0.15);
+}
+
+.menu-item.active::before {
+    content: "";
+    position: absolute;
+    top: 20%;
+    bottom: 20%;
+    left: 0;
+    width: 3px;
+    border-radius: 5px;
+    background: #50dfff;
+    box-shadow: 0 0 8px #50dfff;
+}
+
+/* 3. THANH ĐẦU TRANG */
+
+.topbar {
+    padding: 15px 20px;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid var(--digital-border);
+    border-radius: 12px;
+    box-shadow: var(--digital-shadow);
+}
+
+.topbar h3 {
+    color: var(--digital-dark);
+}
+
+.topbar p {
+    color: #7c91a8;
+}
+
+.avatar {
+    background: #e3f3ff;
+    border: 1px solid #cce7fa;
+    transition: all 0.25s ease;
+}
+
+.avatar:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 12px rgba(37, 139, 208, 0.2);
+}
+
+/* 4. KHU VỰC CHÀO MỪNG */
+
+.welcome {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(
+        120deg,
+        #103b68,
+        #1769b1,
+        #2889c9
+    );
+    box-shadow: 0 8px 24px rgba(20, 91, 150, 0.16);
+}
+
+.welcome::after {
+    content: "";
+    position: absolute;
+    width: 190px;
+    height: 190px;
+    right: -65px;
+    bottom: -115px;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 22px rgba(255,255,255,0.04),
+        0 0 0 45px rgba(255,255,255,0.03);
+    pointer-events: none;
+}
+
+.welcome-icon {
+    color: #b9eaff;
+    transition: transform 0.3s ease;
+}
+
+.welcome-icon:hover {
+    transform: translateY(-5px);
+}
+
+/* 5. THẺ THỐNG KÊ */
+
+.stat-card {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--digital-border);
+    border-radius: 12px;
+    box-shadow: var(--digital-shadow);
+    transition: all 0.25s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    border-color: #b9d9f2;
+    box-shadow: 0 10px 25px rgba(25, 91, 145, 0.12);
+}
+
+.stat-icon {
+    border-radius: 10px;
+    transition: transform 0.25s ease;
+}
+
+.stat-card:hover .stat-icon {
+    transform: scale(1.08);
+}
+
+.stat-card h2 {
+    color: #1769b1;
+}
+
+/* 6. KHUNG NỘI DUNG */
+
+.content-card {
+    border: 1px solid var(--digital-border);
+    border-radius: 12px;
+    box-shadow: var(--digital-shadow);
+    transition: box-shadow 0.25s ease,
+                border-color 0.25s ease;
+}
+
+.content-card:hover {
+    border-color: #d0e3f4;
+    box-shadow: 0 8px 24px rgba(25, 91, 145, 0.09);
+}
+
+.content-card h3 {
+    color: #174d82;
+}
+
+/* 7. TIÊU ĐỀ CÁC TRANG */
+
+.page-heading {
+    padding: 5px 0 10px;
+}
+
+.page-heading h2 {
+    color: #15538d;
+}
+
+.page-heading p {
+    color: #7b8da2;
+}
+
+/* 8. NÚT BẤM */
+
+.btn-primary {
+    background: linear-gradient(110deg, #1769b1, #258bd0);
+    border-radius: 8px;
+    box-shadow: 0 3px 9px rgba(23, 105, 177, 0.12);
+    transition: all 0.25s ease;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(110deg, #10538f, #1769b1);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(23, 105, 177, 0.2);
+}
+
+.btn-primary:active,
+.btn-small:active {
+    transform: scale(0.97);
+}
+
+.btn-small {
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+.btn-small:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(20, 80, 130, 0.15);
+}
+
+.btn-logout {
+    transition: all 0.25s ease;
+}
+
+.btn-logout:hover {
+    color: #1769b1;
+    border-color: #9cc9ed;
+    background: #edf7ff;
+}
+
+/* 9. Ô NHẬP LIỆU */
+
+input,
+select,
+textarea {
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #2994d3;
+    box-shadow: 0 0 0 3px rgba(41, 148, 211, 0.12);
+}
+
+/* 10. BẢNG TÀI LIỆU */
+
+thead {
+    background: #eaf4fd;
+}
+
+th {
+    color: #245985;
+}
+
+tbody tr {
+    transition: background 0.2s ease;
+}
+
+tbody tr:hover {
+    background: #edf7ff;
+}
+
+td {
+    border-bottom: 1px solid #edf1f6;
+}
+
+/* 11. DANH MỤC TÀI LIỆU */
+
+.category-card {
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(30, 70, 110, 0.04);
+    transition: all 0.25s ease;
+}
+
+.category-card:hover {
+    transform: translateY(-5px);
+    border-color: #a9d4f4;
+    background: #f8fcff;
+    box-shadow: 0 9px 22px rgba(30, 100, 160, 0.12);
+}
+
+.category-card h3 {
+    transition: color 0.2s ease;
+}
+
+.category-card:hover h3 {
+    color: #1769b1;
+}
+
+/* 12. HIỆU ỨNG CHUYỂN TRANG */
+
+.page.active {
+    animation: digitalPageIn 0.3s ease;
+}
+
+@keyframes digitalPageIn {
+    from {
+        opacity: 0;
+        transform: translateY(7px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 13. TRẠNG THÁI TÀI LIỆU */
+
+.status-badge {
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-weight: 600;
+}
+
+/* 14. CHÂN TRANG */
+
+footer {
+    color: #8195aa;
+}
+
+/* 15. ĐIỆN THOẠI VÀ THIẾT BỊ NHỎ */
+
+@media (max-width: 700px) {
+    .topbar {
+        padding: 14px;
+    }
+
+    .welcome {
+        border-radius: 10px;
+    }
+
+    .content-card {
+        padding: 16px;
+    }
+
+    .menu-item:hover {
+        transform: none;
+    }
+}
+
+/* 16. HỖ TRỢ NGƯỜI DÙNG GIẢM CHUYỂN ĐỘNG */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+
+
 
