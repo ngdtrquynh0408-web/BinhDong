@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bình Đông Portal</title>
+    <title>Hệ thống quản lý tài liệu Đoàn phường Bình Đông</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -13,8 +13,9 @@
     <div id="login-screen" class="login-screen">
         <div class="login-box">
             <div class="login-logo">Đ</div>
-            <h1>BÌNH ĐÔNG</h1>
-            <h2> PORTAL</h2>
+            <h1>Đoàn phường</h1>
+ <h1> Bình Đông</h1>
+            <h2></h2>
             <p class="login-description">
                 Hệ thống quản lý và lưu trữ tài liệu nội bộ
             </p>
@@ -48,10 +49,12 @@
         <!-- MENU BÊN TRÁI -->
         <aside class="sidebar">
             <div class="logo">
-                <div class="logo-icon">Đ</div>
+        <div class="login-logo">
+    <img src="BinhDong.jpg" alt="Logo Đoàn phường Bình Đông">
+</div>
                 <div>
                     <h2>BÌNH ĐÔNG</h2>
-                    <p> PORTAL</p>
+                    <p> Hệ thống quản lý tài liệu</p>
                 </div>
             </div>
 
@@ -70,10 +73,25 @@
                 </a>
 
                 <a href="#" class="menu-item"
+                    data-page="submit" data-role="secretary">
+                    📤 Gửi tài liệu Chi đoàn
+                </a>
+
+                <a href="#" class="menu-item"
+                    data-page="my-submissions" data-role="secretary">
+                    🗂 Tài liệu đã gửi
+                </a>
+
+                <a href="#" class="menu-item"
+                    data-page="reviews" data-role="admin,staff">
+                    📝 Duyệt tài liệu Chi đoàn
+                </a>
+
+                <a href="#" class="menu-item"
                     data-page="categories">📚 Danh mục tài liệu</a>
 
                 <a href="#" class="menu-item"
-                    data-page="users" data-role="admin">
+                    data-page="users" data-role="admin,staff">
                     👥 Quản lý tài khoản
                 </a>
             </nav>
@@ -110,7 +128,7 @@
                 <div class="welcome">
                     <div>
                         <h1>Chào mừng đến với</h1>
-                        <h2>Bình Đông Portal</h2>
+                        <h2>Hệ thống quản lý tài liệu Đoàn phường Bình Đông</h2>
                         <p>
                             Không gian quản lý và lưu trữ tài liệu công tác Đoàn.
                         </p>
@@ -166,10 +184,16 @@
                             <option value="Báo cáo">Báo cáo</option>
                             <option value="Công văn">Công văn</option>
                             <option value="Thông báo">Thông báo</option>
-                            <option value="Biểu mẫu">Biểu mẫu</option>
-                            <option value="Tài liệu khác">Tài liệu khác</option>
+                      <option value="Khen thưởng">Khen thưởng</option>
+			    <option value="Hướng dẫn">Hướng dẫn</option>
+<option value="Danh sách">Danh sách</option>
+<option value="Chương trình">Chương trình</option>
+<option value="Thư mời">Thư mời</option>
+                            <option value="Văn bản khác">Văn bản khác khác</option>
                         </select>
-
+<select id="filter-unit">
+    <option value="">Tất cả đơn vị</option>
+</select>
                         <select id="filter-year">
                             <option value="">Tất cả năm</option>
                         </select>
@@ -215,8 +239,12 @@
                             <option value="Báo cáo">Báo cáo</option>
                             <option value="Công văn">Công văn</option>
                             <option value="Thông báo">Thông báo</option>
-                            <option value="Biểu mẫu">Biểu mẫu</option>
-                            <option value="Tài liệu khác">Tài liệu khác</option>
+<option value="Khen thưởng">Khen thưởng</option>
+                           <option value="Danh sách">Danh sách</option>
+<option value="Chương trình">Chương trình</option>
+<option value="Thư mời">Thư mời</option>
+			    <option value="Hướng dẫn">Hướng dẫn</option>
+                            <option value="Văn bản khác">Văn bản khác</option>
                         </select>
 
                         <label>Đơn vị ban hành *</label>
@@ -253,6 +281,75 @@
                 </div>
             </section>
 
+            <!-- BÍ THƯ CHI ĐOÀN GỬI TÀI LIỆU -->
+            <section id="submit" class="page">
+                <div class="page-heading">
+                    <h2>Gửi tài liệu Chi đoàn</h2>
+                    <p>Chỉ gửi tài liệu thuộc đơn vị công tác của tài khoản đang đăng nhập. Tài liệu sẽ chờ Cán bộ Đoàn phường hoặc Admin duyệt.</p>
+                </div>
+                <div class="content-card upload-card">
+                    <form id="secretary-upload-form">
+                        <label>Tên tài liệu *</label>
+                        <input type="text" id="secretary-document-name" placeholder="Nhập tên văn bản..." required>
+
+                        <label>Danh mục tài liệu *</label>
+                        <select id="secretary-document-category" required>
+                            <option value="">-- Chọn danh mục --</option>
+                             <option value="Kế hoạch">Kế hoạch</option>
+                            <option value="Báo cáo">Báo cáo</option>
+                            <option value="Công văn">Công văn</option>
+                            <option value="Thông báo">Thông báo</option>
+<option value="Khen thưởng">Khen thưởng</option>
+                           <option value="Danh sách">Danh sách</option>
+<option value="Chương trình">Chương trình</option>
+<option value="Thư mời">Thư mời</option>
+			    <option value="Hướng dẫn">Hướng dẫn</option>
+                            <option value="Văn bản khác">Văn bản khác</option>
+                        </select>
+
+                        <label>Đơn vị gửi</label>
+                        <input type="text" id="secretary-document-unit" readonly>
+
+                        <label>Chọn tệp tài liệu *</label>
+                        <input type="file" id="secretary-document-file" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx" required>
+                        <p class="form-note">Tài liệu sau khi gửi sẽ ở trạng thái Chờ duyệt và chưa xuất hiện trong Kho tài liệu.</p>
+                        <button type="submit" class="btn-primary">Gửi tài liệu chờ duyệt</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- THEO DÕI TÀI LIỆU ĐÃ GỬI -->
+            <section id="my-submissions" class="page">
+                <div class="page-heading">
+                    <h2>Tài liệu đã gửi</h2>
+                    <p>Theo dõi kết quả kiểm duyệt tài liệu của đơn vị mình.</p>
+                </div>
+                <div class="content-card">
+                    <div class="table-container">
+                        <table>
+                            <thead><tr><th>STT</th><th>Tên tài liệu</th><th>Danh mục</th><th>Ngày gửi</th><th>Trạng thái</th><th>Phản hồi</th></tr></thead>
+                            <tbody id="my-submission-list"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- KIỂM DUYỆT TÀI LIỆU -->
+            <section id="reviews" class="page">
+                <div class="page-heading">
+                    <h2>Duyệt tài liệu Chi đoàn</h2>
+                    <p>Kiểm tra tài liệu do Bí thư Chi đoàn gửi trước khi công khai.</p>
+                </div>
+                <div class="content-card">
+                    <div class="table-container">
+                        <table>
+                            <thead><tr><th>STT</th><th>Tên tài liệu</th><th>Danh mục</th><th>Đơn vị gửi</th><th>Người gửi</th><th>Tệp</th><th>Phân phối khi duyệt</th><th>Thao tác</th></tr></thead>
+                            <tbody id="pending-document-list"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
             <!-- DANH MỤC -->
             <section id="categories" class="page">
                 <div class="page-heading">
@@ -261,13 +358,55 @@
                 </div>
 
                 <div class="category-grid">
-                    <div class="category-card">📋<h3>Kế hoạch</h3></div>
-                    <div class="category-card">📊<h3>Báo cáo</h3></div>
-                    <div class="category-card">📄<h3>Công văn</h3></div>
-                    <div class="category-card">📢<h3>Thông báo</h3></div>
-                    <div class="category-card">📝<h3>Biểu mẫu</h3></div>
-                    <div class="category-card">📚<h3>Tài liệu khác</h3></div>
-                </div>
+                
+
+    <button class="category-card" data-category="Kế hoạch">
+        <h3>📋 Kế hoạch</h3>
+   
+    </button>
+
+    <button class="category-card" data-category="Báo cáo">
+        <h3>📊 Báo cáo</h3>
+        
+    </button>
+
+    <button class="category-card" data-category="Thông báo">
+        <h3>📢 Thông báo</h3>
+       
+    </button>
+
+    <button class="category-card" data-category="Công văn">
+        <h3>📄 Công văn</h3>
+     
+    </button>
+
+    <button class="category-card" data-category="Hướng dẫn">
+        <h3>📚 Hướng dẫn</h3>
+    
+    </button>
+
+ <button class="category-card" data-category="Khen thưởng">
+        <h3>📋 Khen thưởng</h3>
+   
+    </button>
+ <button class="category-card" data-category="Danh sách">
+        <h3>📋 Danh sách</h3>
+   
+    </button>
+ <button class="category-card" data-category="Chương trình">
+        <h3>📋 Chương trình</h3>
+   
+    </button>
+ <button class="category-card" data-category="Thư mời">
+        <h3>📋 Thư mời</h3>
+   
+    </button>
+    <button class="category-card" data-category=" Văn bản khác">
+        <h3>📁 Văn bản khác</h3>
+
+    </button>
+  
+</div>
             </section>
 
             <!-- QUẢN LÝ TÀI KHOẢN -->
@@ -297,8 +436,10 @@
                         <label>Vai trò *</label>
                         <select id="new-role" required>
                             <option value="">-- Chọn vai trò --</option>
+                            <option value="admin" data-admin-only="true">Quản trị viên</option>
                             <option value="staff">Cán bộ Đoàn phường</option>
-                            <option value="unit">Tài khoản Chi đoàn</option>
+                            <option value="secretary">Bí thư Chi đoàn</option>
+                            <option value="unit">Thành viên Chi đoàn</option>
                         </select>
 
                         <label>Đơn vị công tác *</label>
